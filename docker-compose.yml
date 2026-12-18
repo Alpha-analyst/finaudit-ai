@@ -1,0 +1,18 @@
+# docker compose up            -> app on http://localhost:8000, AI off
+# docker compose --profile ai up -> also starts Ollama; then run once:
+#   docker compose exec ollama ollama pull qwen2.5:7b
+services:
+  finaudit:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["finaudit-data:/data"]
+    environment:
+      FINENGINE_AI: ${FINENGINE_AI:-off}
+      OLLAMA_URL: http://ollama:11434
+  ollama:
+    image: ollama/ollama
+    profiles: ["ai"]
+    volumes: ["ollama:/root/.ollama"]
+volumes:
+  finaudit-data:
+  ollama:

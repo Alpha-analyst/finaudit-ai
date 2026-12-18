@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finaudit-ai"
+version = "0.1.0"
+description = "Checks a DCF model or written analysis against the company's annual report"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["finengine", "fastapi>=0.115", "uvicorn>=0.30", "duckdb>=1.1", "python-multipart>=0.0.9"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "hypothesis", "reportlab", "httpx", "ruff"]
+
+[project.scripts]
+finaudit = "finaudit.cli:main"
+
+[tool.setuptools]
+packages = ["finaudit", "finaudit.checks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:starlette.*", "ignore:Using `httpx`"]
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+[tool.ruff.lint.per-file-ignores]
+"finaudit/api.py" = ["B008"]  # FastAPI declares uploads this way

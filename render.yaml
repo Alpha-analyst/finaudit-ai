@@ -1,0 +1,22 @@
+# One-click public demo on Render's free plan (512 MB, sleeps after 15 min idle, files reset on restart).
+# Render > New > Blueprint > pick this repo. It asks for the values marked sync: false.
+# Never commit a key: AI_API_KEY is entered only in Render's dashboard.
+services:
+  - type: web
+    name: finaudit-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: FINAUDIT_DEMO
+        value: "1"
+      - key: FINAUDIT_MAX_MB
+        value: "40"
+      - key: FINENGINE_AI
+        value: api
+      - key: AI_API_URL            # e.g. https://api.groq.com/openai/v1 or https://api.deepseek.com/v1
+        sync: false
+      - key: AI_MODEL              # e.g. openai/gpt-oss-120b or deepseek-chat
+        sync: false
+      - key: AI_API_KEY            # optional: without it, text claims use word overlap only
+        sync: false

@@ -1,0 +1,5 @@
+id,company,date,scope,currency,unit,assets,liabilities,equity,revenue,operating_cost,operating_profit,opening_cash,net_cash_flow,fx,closing_cash
+INFY25,Infosys Limited,2025-03-31,consolidated,INR,crore,148903,52700,96203,162990,,,14786,9587,82,24455
+INFY24,Infosys Limited,2024-03-31,consolidated,INR,crore,137814,49353,88461,153670,,,12173,2697,-84,14786
+TCS25,Tata Consultancy Services Limited,2025-03-31,consolidated,INR,crore,159629,63858,95771,255324,,,9016,-848,174,8342
+TCS24,Tata Consultancy Services Limited,2024-03-31,consolidated,INR,crore,146449,55130,91319,240893,,,7123,1828,65,9016

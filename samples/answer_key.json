@@ -1,0 +1,141 @@
+{
+  "note": "Planted mistakes in the SYNTHETIC files. Clean files must produce no errors or warnings.",
+  "planted": [
+    {
+      "id": "R1",
+      "file": "meghna_annual_report_with_error.pdf",
+      "check": "report_arithmetic",
+      "where": {
+        "page": 3,
+        "text": "Total expenses"
+      },
+      "what": "Total expenses FY2025 printed as 4,198.70; rows add to 4,189.70"
+    },
+    {
+      "id": "D1",
+      "file": "meghna_dcf_with_errors.xlsx",
+      "check": "input_vs_report",
+      "where": {
+        "cell": "Inputs!B4"
+      },
+      "what": "Base revenue 4,580.20 vs 4,850.20 in the report (digits swapped)"
+    },
+    {
+      "id": "D2",
+      "file": "meghna_dcf_with_errors.xlsx",
+      "check": "hardcoded",
+      "where": {
+        "cell": "DCF!E13"
+      },
+      "what": "Free cash flow FY2028 typed in instead of calculated"
+    },
+    {
+      "id": "D3",
+      "file": "meghna_dcf_with_errors.xlsx",
+      "check": "inconsistent_formula",
+      "where": {
+        "cell": "DCF!F15"
+      },
+      "what": "Discount factor FY2029 uses the FY2028 period"
+    },
+    {
+      "id": "D4",
+      "file": "meghna_dcf_with_errors.xlsx",
+      "check": "terminal_value",
+      "where": {
+        "cell": "DCF!B19"
+      },
+      "what": "Terminal value built on FY2029 cash flow instead of FY2030"
+    },
+    {
+      "id": "D5",
+      "file": "meghna_dcf_with_errors.xlsx",
+      "check": "equity_bridge",
+      "where": {
+        "cell": "DCF!B23"
+      },
+      "what": "Net debt added to enterprise value instead of subtracted"
+    },
+    {
+      "id": "D6",
+      "file": "meghna_dcf_with_errors.xlsx",
+      "check": "input_vs_report",
+      "where": {
+        "cell": "Inputs!B15"
+      },
+      "what": "18 crore shares vs 20 crore in the report"
+    },
+    {
+      "id": "D7",
+      "file": "meghna_dcf_with_errors.xlsx",
+      "check": "stale_value",
+      "where": {
+        "cell": "DCF!B25"
+      },
+      "what": "Saved value per share does not match its formula"
+    },
+    {
+      "id": "W1",
+      "file": "meghna_ai_note_with_errors.md",
+      "check": "claim_growth",
+      "where": {
+        "text": "grew 21.4%"
+      },
+      "what": "Revenue growth is 17.9%, not 21.4%"
+    },
+    {
+      "id": "W2",
+      "file": "meghna_ai_note_with_errors.md",
+      "check": "claim_value",
+      "where": {
+        "text": "564.70"
+      },
+      "what": "Net profit is 540.70 crore"
+    },
+    {
+      "id": "W3",
+      "file": "meghna_ai_note_with_errors.md",
+      "check": "claim_ratio",
+      "where": {
+        "text": "22.6%"
+      },
+      "what": "EBITDA margin is 20.7% (or 19.4% excluding other income)"
+    },
+    {
+      "id": "W4",
+      "file": "meghna_ai_note_with_errors.md",
+      "check": "claim_unit",
+      "where": {
+        "text": "342.80 lakh"
+      },
+      "what": "Cash is 342.80 crore, not lakh"
+    },
+    {
+      "id": "W5",
+      "file": "meghna_ai_note_with_errors.md",
+      "check": "claim_ratio",
+      "where": {
+        "text": "0.42x"
+      },
+      "what": "Debt to equity is 0.31x (0.21x on net debt)"
+    },
+    {
+      "id": "W6",
+      "file": "meghna_ai_note_with_errors.md",
+      "check": "claim_contradicted",
+      "where": {
+        "text": "Pune"
+      },
+      "what": "The report says the plant is at Dahej"
+    },
+    {
+      "id": "W7",
+      "file": "meghna_ai_note_with_errors.md",
+      "check": "claim_unsupported",
+      "where": {
+        "text": "largest"
+      },
+      "what": "The report makes no such claim"
+    }
+  ]
+}
