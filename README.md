@@ -1,5 +1,7 @@
 # FinAudit AI
 
+**Live demo:** https://finaudit-ai-keti.onrender.com (free plan: the first visit can take about a minute to wake up)
+
 Checks a DCF model or an AI-written equity note against the company's annual report, and shows the page, the calculation and a confidence level for every problem it finds.
 
 ![Audit screen](docs/audit-screen.png)
